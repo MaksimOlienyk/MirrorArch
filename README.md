@@ -2,6 +2,10 @@
 
 An Arch Linux desktop with a horizontal Hyprland workspace, a Waybar control center and an offline graphical installer for x86-64.
 
+[Download the UEFI test build and view assembly instructions](https://github.com/MaksimOlienyk/MirrorArch/releases/tag/v2026.12.18)
+
+Download both ISO parts and verify the joined image before writing it to USB. The GitHub source archives are not bootable. This image reached the installer in a VM. A full installation of this build has not been tested.
+
 ![MirrorArch installer showing the update and new installation choices](docs/installer.png)
 
 ## Before installing
