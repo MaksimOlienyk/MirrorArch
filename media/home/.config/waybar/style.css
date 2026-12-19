@@ -1,0 +1,295 @@
+@define-color glass rgba(52, 72, 92, 0.686);
+@define-color rim rgba(212, 233, 255, 0.522);
+@define-color highlight rgba(165, 212, 255, 0.25);
+@define-color ice #D4E9FF;
+
+* {
+    color: white;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar,
+window#notification-history,
+#history-panel scrolledwindow,
+#history-panel viewport {
+    background-color: transparent;
+}
+
+#left, #center, #right, #history-panel, tooltip {
+    background-color: @glass;
+    background-image: none;
+    border: 1px solid @rim;
+    border-radius: 18px;
+}
+
+#left, #center, #right {
+    margin: 5px 8px;
+    padding: 4px 11px;
+}
+
+tooltip { padding: 6px 10px; }
+
+#workspaces { margin: 0; padding: 0; }
+#workspaces button {
+    background: transparent;
+    border-radius: 12px;
+    padding: 3px 9px;
+    margin: 0 2px;
+}
+#workspaces button.active, #workspaces button:hover,
+#custom-notifications:hover { background-color: @highlight; }
+
+#language, #backlight, #custom-microphone, #pulseaudio,
+#bluetooth, #battery, #network, #custom-notifications, #custom-cliphist, #custom-control-center {
+    margin: 0;
+    min-width: 40px;
+    padding: 0;
+    border-radius: 10px;
+}
+
+#custom-control-center {
+    background-image: url("control-center.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
+}
+#custom-control-center:hover, .island-hover #custom-control-center,
+#custom-control-center.island-hover { background-color: @highlight; }
+
+#clock { min-width: 52px; margin: 0; padding: 0 7px; border-radius: 10px; }
+
+#language:hover, #backlight:hover, #custom-microphone:hover, #pulseaudio:hover,
+#bluetooth:hover, #battery:hover, #network:hover, #custom-cliphist:hover, #clock:hover {
+    background-color: @highlight;
+}
+
+#network.disconnected { opacity: 0.56; }
+
+#custom-notifications {
+    font-family: "Font Awesome 7 Free", sans-serif;
+
+}
+
+#window { margin: 0 8px; }
+
+#history-panel { padding: 4px 14px; }
+.history-card {
+    padding: 10px 2px;
+    border-bottom: 1px solid alpha(@ice, 0.18);
+}
+.history-card:last-child { border-bottom: none; }
+#history-panel label {
+    font-family: "Fira Sans", sans-serif;
+    font-size: 14px;
+}
+#history-panel .history-app { color: @ice; font-size: 12px; }
+#history-panel .history-title { font-weight: 700; }
+#history-panel .history-body, #history-panel .history-empty { font-weight: 400; }
+#history-panel .history-empty { padding: 14px 2px; }
+
+window#quick-panel {
+    background: transparent;
+}
+
+#quick-card {
+    background: linear-gradient(to bottom, rgba(196, 224, 250, 0.20), transparent 65%),
+                rgba(43, 62, 82, 0.87);
+    border: 1px solid @rim;
+    border-radius: 18px;
+    padding: 11px 14px;
+}
+
+#quick-card label, #quick-card button {
+    font-family: "Adwaita Sans", sans-serif;
+    font-size: 14px;
+}
+
+#quick-card .quick-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#quick-card .quick-detail {
+    color: @ice;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+#quick-card button {
+    background: transparent;
+    border-radius: 9px;
+    padding: 4px 8px;
+}
+
+#quick-card button:hover,
+#quick-card button:focus {
+    background: @highlight;
+}
+
+#quick-card .quick-settings {
+    background: rgba(212, 233, 255, 0.10);
+}
+
+#quick-card switch,
+#quick-card scale trough {
+    background: rgba(212, 233, 255, 0.20);
+    border-radius: 20px;
+}
+
+#quick-card switch:checked, #quick-card scale highlight {
+    background: #A5D4FF;
+    border-radius: 20px;
+}
+
+#quick-card switch slider, #quick-card scale slider {
+    background: #F2F8FF;
+    border-radius: 20px;
+}
+
+#quick-card .quick-history, #quick-card .quick-history viewport {
+    background: transparent;
+}
+
+#quick-card .quick-history-row {
+    padding: 7px 8px;
+    border-bottom: 1px solid alpha(@ice, 0.18);
+}
+
+#quick-card .history-title { font-weight: 700; }
+#quick-card .history-body { font-weight: 400; }
+
+#quick-card .clipboard-item, #quick-card .layout-item {
+    padding: 7px 8px;
+    background: rgba(212, 233, 255, 0.06);
+}
+
+#quick-card .clipboard-item:hover, #quick-card .clipboard-item:focus,
+#quick-card .layout-item:hover, #quick-card .layout-item:focus,
+#quick-card .layout-active {
+    background: @highlight;
+}
+
+#quick-card .quick-history scrollbar slider {
+    min-width: 4px;
+    border-radius: 12px;
+    background-color: alpha(@ice, 0.45);
+}
+
+#quick-card scale.horizontal { padding: 8px 10px; }
+#quick-card scale.horizontal trough,
+#quick-card scale.horizontal highlight { min-height: 10px; }
+#quick-card scale.horizontal slider {
+    min-width: 20px;
+    min-height: 20px;
+    margin: -5px;
+}
+
+/* Custom labels may sit inside the event box's icon container. */
+.island-hover #custom-microphone, #custom-microphone.island-hover,
+.island-hover #custom-notifications, #custom-notifications.island-hover,
+.island-hover #custom-cliphist, #custom-cliphist.island-hover {
+    background-color: @highlight;
+}
+
+/* Network, Bluetooth and sound controls */
+#quick-card .device-scroll, #quick-card .device-scroll viewport {
+    background: transparent;
+}
+#quick-card .device-row, #quick-card .device-action, #quick-card .device-footer {
+    background: rgba(205,227,250,0.09);
+    border-radius: 11px;
+    padding: 7px 10px;
+}
+#quick-card .device-action { padding: 5px 10px; }
+#quick-card .device-section {
+    padding: 8px;
+    border-radius: 14px;
+    background: rgba(12,26,42,0.25);
+}
+#quick-card .device-row.selected {
+    background: rgba(136,202,255,0.23);
+    box-shadow: inset 0 0 0 1px rgba(180,222,255,0.34);
+}
+#quick-card .device-tag, #quick-card .device-meta,
+#quick-card .device-footer label, #quick-card .device-action label {
+    color: #D8EBFC;
+    font-size: 13px;
+}
+#quick-card .device-meta { font-weight: 400; }
+#quick-card .device-row:hover, #quick-card .device-action:hover,
+#quick-card .device-footer:hover, #quick-card .device-row:focus {
+    background: rgba(164,211,255,0.32);
+}
+#quick-card .device-primary { background: #B5DEFF; }
+#quick-card .device-primary label { color: #18344B; }
+#quick-card entry {
+    background: rgba(14,29,44,0.46);
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: white;
+    caret-color: white;
+}
+#quick-card .device-scroll scrollbar slider {
+    min-width: 4px;
+    border-radius: 10px;
+    background: alpha(@ice,0.48);
+}
+
+/* Control Center */
+#quick-card #thermal-tile, #quick-card #fan-control,
+#quick-card #brightness-card, #quick-card #battery-card,
+#quick-card #bluetooth-tile, #quick-card #bluetooth-open,
+#quick-card #clipboard-tile, #quick-card #clipboard-open {
+    background: linear-gradient(145deg, rgba(188,224,255,.14), rgba(136,179,220,.06));
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px rgba(212,233,255,.19);
+    padding: 12px 14px;
+}
+#quick-card #thermal-name { color: @ice; font-size: 13px; font-weight: 600; }
+#quick-card #thermal-value { font-size: 24px; font-weight: 700; }
+#quick-card #fan-control { padding: 9px 12px; }
+#quick-card #fan-name { font-size: 15px; font-weight: 600; }
+#quick-card #fan-percent { color: @ice; font-size: 14px; }
+#quick-card #fan-note { color: @ice; font-size: 12px; font-weight: 400; }
+#quick-card #fan-action { background: rgba(185,220,255,.20); padding: 4px 11px; border-radius: 12px; }
+#quick-card #fan-action:hover { background: @highlight; }
+#quick-card #fan-action label { font-size: 13px; }
+#quick-card #fan-control scale:disabled { opacity: .46; }
+
+#quick-card #bluetooth-tile, #quick-card #bluetooth-open,
+#quick-card #clipboard-tile, #quick-card #clipboard-open {
+    padding: 0;
+    border: none;
+    color: @ice;
+}
+#quick-card #bluetooth-tile:hover, #quick-card #clipboard-tile:hover {
+    box-shadow: inset 0 0 0 1px rgba(211, 234, 255, .46);
+    color: white;
+}
+#quick-card #bluetooth-open, #quick-card #clipboard-open {
+    background: rgba(144, 199, 255, .36);
+    box-shadow: inset 0 0 0 1px rgba(211, 234, 255, .46);
+    color: white;
+}
+
+#quick-card #brightness-card, #quick-card #battery-card {
+    padding: 10px 14px;
+}
+#quick-card #battery-card progressbar trough,
+#quick-card #battery-card progressbar progress {
+    min-height: 7px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(213,234,255,.18);
+}
+#quick-card #battery-card progressbar progress {
+    background: linear-gradient(to right, #94c6fc, #b3eee3);
+}
+#quick-card #battery-card #low-charge progress { background: #ffbd86; }
+#quick-card #charge-percent { font-size: 17px; font-weight: 700; }
+#quick-card #brightness-card scale { padding: 4px 8px; }

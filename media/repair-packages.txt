@@ -1,0 +1,17 @@
+fastfetch
+fish
+libxmu
+qt6-declarative
+sddm
+starship
+xf86-input-libinput
+xorg-server
+xorg-xauth
+yyjson
+zram-generator
+libsixel
+libxpresent
+mpv
+mujs
+openal
+uchardet

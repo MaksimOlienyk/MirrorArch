@@ -1,0 +1,22 @@
+
+{
+    "layer": "top",
+    "position": "top",
+    "height": 48,
+    "margin-top": 8,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 0,
+    "include": [
+        "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+        "group/left"
+    ],
+    "modules-center": [
+        "group/center"
+    ],
+    "modules-right": [
+        "group/right"
+    ]
+}

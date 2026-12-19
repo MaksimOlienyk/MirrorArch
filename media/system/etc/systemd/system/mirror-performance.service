@@ -1,0 +1,10 @@
+[Unit]
+Description=Set CPU frequency policies to performance
+After=systemd-modules-load.service power-profiles-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mirror-performance
+
+[Install]
+WantedBy=multi-user.target

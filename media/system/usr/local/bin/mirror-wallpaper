@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+state="${XDG_STATE_HOME:-$HOME/.local/state}/mirrorarch"
+mkdir -p "$state"
+if [[ -e "$state/wallpaper-set" ]]; then exec awww-daemon; fi
+awww-daemon &
+pid=$!
+for ((i=0;i<100;i++)); do
+    if awww query >/dev/null 2>&1 && awww img -t none /usr/share/backgrounds/mirrorarch/Glitch.jpg; then
+        touch "$state/wallpaper-set"
+        break
+    fi
+    sleep 0.1
+done
+wait "$pid"

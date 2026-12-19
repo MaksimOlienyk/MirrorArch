@@ -1,0 +1,180 @@
+
+{
+    "group/left": {
+        "orientation": "horizontal",
+        "modules": [
+            "hyprland/workspaces"
+        ]
+    },
+
+    "group/center": {
+        "orientation": "horizontal",
+        "modules": [
+            "hyprland/window"
+        ]
+    },
+
+    "group/right": {
+        "orientation": "horizontal",
+        "modules": [
+            "hyprland/language",
+            "custom/microphone",
+            "pulseaudio",
+            "network",
+            "custom/notifications",
+            "custom/control-center",
+            "clock"
+        ]
+    },
+
+    "hyprland/workspaces": {
+        "on-click": "activate",
+        "active-only": false,
+        "all-outputs": true,
+        "format": "{}",
+        "format-icons": {
+            "urgent": "",
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "*": 10
+        }
+    },
+
+    "hyprland/window": {
+        "rewrite": {
+            "(.*) - Brave": "$1",
+            "(.*) - Chromium": "$1",
+            "(.*) - Brave Search": "$1",
+            "(.*) - Outlook": "$1",
+            "(.*) Microsoft Teams": "$1"
+        },
+        "separate-outputs": true
+    },
+
+    "custom/notifications": {
+        "exec": "python3 -u ~/.config/waybar/scripts/notifications.py status",
+        "return-type": "json",
+        "format": "{text}",
+        "escape": false,
+        "tooltip": false,
+        "restart-interval": 3,
+        "exec-on-event": false
+    },
+
+    "disk": {
+        "interval": 30,
+        "format": "D {percentage_used}%",
+        "path": "/"
+    },
+
+    "cpu": {
+        "format": "C {usage}%"
+    },
+
+    "memory": {
+        "format": "M {}%"
+    },
+
+    "custom/cliphist": {
+        "format": "",
+        "on-click-right": "~/.config/waybar/scripts/cliphist.sh clear",
+        "tooltip": false
+    },
+
+    "custom/control-center": {
+        "format": "\u200b",
+        "tooltip": false,
+        "on-click": "python3 ~/.config/waybar/scripts/quick-panel.py show controls"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+
+    "hyprland/language": {
+        "format": "{short}",
+        "on-click": "hyprctl switchxkblayout current next",
+        "tooltip": false
+    },
+
+    "network": {
+        "format": "",
+        "format-wifi": "",
+        "format-ethernet": "",
+        "format-disconnected": "",
+        "tooltip": false,
+        "max-length": 50,
+        "on-click-right": "nm-connection-editor"
+    },
+
+    "battery": {
+        "tooltip": false,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon}",
+        "format-charging": "",
+        "format-plugged": "",
+        "format-alt": "{icon} {time}",
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ]
+    },
+
+    "backlight": {
+        "format": "",
+        "tooltip": false,
+        "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+        "on-scroll-down": "brightnessctl -e4 -n2 set 5%-"
+    },
+
+    "custom/microphone": {
+        "exec": "~/.config/waybar/scripts/microphone.sh",
+        "return-type": "json",
+        "interval": 0.2,
+        "format": "{text}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-bluetooth": "{icon}",
+        "format-bluetooth-muted": "",
+        "format-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "tooltip": false,
+        "on-click-right": "pavucontrol"
+    },
+
+    "bluetooth": {
+        "format": "",
+        "format-disabled": "",
+        "format-off": "",
+        "interval": 30,
+        "tooltip": false,
+        "on-click-right": "blueman-manager",
+        "format-no-controller": ""
+    }
+}

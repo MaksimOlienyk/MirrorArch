@@ -1,0 +1,4 @@
+name = CrosshairColors
+description = Crosshair that changes color with pointer state
+version = 1.0
+cursors_directory = hyprcursors

@@ -1,0 +1,13 @@
+[Unit]
+Description=OBS Studio clip recorder
+After=graphical-session.target
+PartOf=graphical-session.target
+Conflicts=replayglass.service
+
+[Service]
+Type=exec
+# Start each unattended recording with fresh OBS shutdown markers.
+TemporaryFileSystem=%h/.config/obs-studio/.sentinel:rw,nosuid,nodev,noexec,mode=1777
+ExecStart=/usr/local/bin/cliprecord record
+KillMode=control-group
+TimeoutStopSec=20

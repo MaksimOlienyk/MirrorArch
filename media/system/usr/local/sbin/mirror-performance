@@ -1,0 +1,38 @@
+#!/bin/bash
+set -eu
+if [[ $# -gt 0 && $1 != post ]]; then exit 0; fi
+count=0
+failed=0
+for dir in /sys/devices/system/cpu/cpufreq/policy*; do
+    [[ -f $dir/scaling_available_governors ]] || continue
+    if ! grep -qw performance "$dir/scaling_available_governors"; then
+        echo "performance unavailable on $dir" >&2
+        failed=1
+        continue
+    fi
+    echo performance > "$dir/scaling_governor"
+    if [[ -f $dir/energy_performance_available_preferences ]] &&
+        grep -qw performance "$dir/energy_performance_available_preferences" &&
+        [[ $(cat "$dir/energy_performance_preference") != performance ]]; then
+        echo performance > "$dir/energy_performance_preference"
+    fi
+    [[ $(cat "$dir/scaling_governor") == performance ]]
+    # Keep the driver/firmware ceiling. Frequencies are in kHz.
+    maximum=$(cat "$dir/scaling_max_freq")
+    [[ $maximum =~ ^[1-9][0-9]*$ ]] || { echo "Invalid maximum on $dir" >&2; failed=1; continue; }
+    target=$(( (maximum * 99 + 99) / 100 ))
+    if ! echo "$target" > "$dir/scaling_min_freq"; then
+        echo "$dir rejected minimum $target kHz" >&2
+        failed=1
+        continue
+    fi
+    actual=$(cat "$dir/scaling_min_freq")
+    echo "$dir performance requested=$target min=$actual max=$maximum kHz"
+    if (( actual < target )); then
+        echo "$dir driver applied a lower minimum" >&2
+        failed=1
+    fi
+    ((count+=1))
+done
+if ((count == 0)); then echo "No CPU frequency policies detected" >&2; exit 1; fi
+exit "$failed"

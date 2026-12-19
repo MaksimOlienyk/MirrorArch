@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=MirrorGallery
+GenericName=Media library and player
+GenericName[uk]=Медіатека та плеєр
+Comment=Browse images and play local video and audio
+Comment[uk]=Переглядайте зображення та відтворюйте локальне відео й аудіо
+Exec=/usr/local/bin/mirrorgallery %F
+Icon=local.mirrorgallery.MirrorGallery
+Terminal=false
+StartupNotify=true
+Categories=AudioVideo;Player;
+MimeType=application/mxf;application/ogg;application/vnd.ms-asf;application/vnd.rn-realmedia;audio/3gpp;audio/3gpp2;audio/AMR;audio/aac;audio/ac3;audio/basic;audio/dff;audio/dsd;audio/dsf;audio/flac;audio/m4a;audio/matroska;audio/mp2;audio/mp3;audio/mp4;audio/mpeg;audio/ogg;audio/tta;audio/vnd.wave;audio/vorbis;audio/wav;audio/wma;audio/x-aac;audio/x-aiff;audio/x-ape;audio/x-dff;audio/x-dsd;audio/x-dsf;audio/x-flac;audio/x-flac+ogg;audio/x-m4a;audio/x-m4b;audio/x-matroska;audio/x-mp2;audio/x-mp3;audio/x-mpeg;audio/x-mpg;audio/x-ms-wma;audio/x-ogg;audio/x-oggflac;audio/x-opus+ogg;audio/x-rn-3gpp-amr;audio/x-rn-3gpp-amr-wb;audio/x-speex;audio/x-speex+ogg;audio/x-tta;audio/x-vorbis;audio/x-vorbis+ogg;audio/x-wav;audio/x-wavpack;image/apng;image/avif;image/avif-sequence;image/bmp;image/gif;image/heic;image/heic-sequence;image/heif;image/heif-sequence;image/ico;image/icon;image/jpeg;image/jxl;image/photoshop;image/pjpeg;image/png;image/psd;image/qoi;image/svg+xml;image/svg+xml-compressed;image/targa;image/tga;image/tiff;image/vnd.adobe.photoshop;image/vnd.microsoft.icon;image/vnd.mozilla.apng;image/vnd.radiance;image/webp;image/x-MS-bmp;image/x-adobe-dng;image/x-bmp;image/x-canon-cr2;image/x-canon-cr3;image/x-exr;image/x-fuji-raf;image/x-hdr;image/x-icb;image/x-icns;image/x-ico;image/x-icon;image/x-nikon-nef;image/x-olympus-orf;image/x-panasonic-raw2;image/x-panasonic-rw2;image/x-pentax-pef;image/x-photoshop;image/x-portable-anymap;image/x-portable-bitmap;image/x-portable-graymap;image/x-portable-pixmap;image/x-psd;image/x-sony-arw;image/x-targa;image/x-tga;video/3gp;video/3gpp;video/3gpp2;video/avi;video/divx;video/dv;video/flv;video/matroska;video/mp2t;video/mp4;video/mp4v-es;video/mpeg;video/mpeg-system;video/msvideo;video/ogg;video/quicktime;video/vnd.avi;video/vnd.divx;video/webm;video/x-avi;video/x-flv;video/x-m4v;video/x-matroska;video/x-mpeg;video/x-mpeg-system;video/x-mpeg2;video/x-ms-asf;video/x-ms-asf-plugin;video/x-ms-wm;video/x-ms-wmv;video/x-msvideo;video/x-ogg;video/x-theora;video/x-theora+ogg;
+Keywords=gallery;photo;video;music;media;

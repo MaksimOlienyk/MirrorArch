@@ -1,0 +1,17 @@
+layer=overlay
+max-history=50
+background-color=#34485CAF
+text-color=#FFFFFFFF
+border-color=#D4E9FF85
+border-size=1
+border-radius=18
+padding=12,16
+progress-color=over #A5D4FF40
+
+# Hyprland fades the dismissed notification surface for the final 300 ms.
+default-timeout=2200
+ignore-timeout=1
+
+[urgency=critical]
+default-timeout=0
+on-button-left=dismiss

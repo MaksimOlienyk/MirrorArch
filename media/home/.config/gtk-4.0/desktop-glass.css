@@ -1,0 +1,119 @@
+@define-color desktop_frame #243444;
+@define-color desktop_panel #34485c;
+@define-color desktop_view #253646;
+@define-color desktop_text #eaf4ff;
+@define-color desktop_accent #a5d4ff;
+@define-color desktop_rim rgba(212, 233, 255, 0.30);
+@define-color desktop_selected #526f8a;
+@define-color desktop_popup rgba(43, 61, 79, 0.86);
+
+:root {
+    --window-bg-color: @desktop_frame;
+    --window-fg-color: @desktop_text;
+    --view-bg-color: @desktop_view;
+    --view-fg-color: @desktop_text;
+    --headerbar-bg-color: @desktop_panel;
+    --headerbar-backdrop-color: @desktop_frame;
+    --headerbar-fg-color: @desktop_text;
+    --dialog-bg-color: @desktop_panel;
+    --dialog-fg-color: @desktop_text;
+    --popover-bg-color: @desktop_popup;
+    --popover-fg-color: @desktop_text;
+    --card-bg-color: @desktop_panel;
+    --card-fg-color: @desktop_text;
+    --sidebar-bg-color: #2c3e50;
+    --sidebar-backdrop-color: @desktop_frame;
+    --sidebar-fg-color: @desktop_text;
+    --accent-bg-color: @desktop_accent;
+    --accent-fg-color: #172431;
+    --accent-color: @desktop_accent;
+}
+
+window.background {
+    background-color: @desktop_frame;
+    color: @desktop_text;
+}
+
+window.dialog.background,
+headerbar,
+notebook > header {
+    background-color: @desktop_panel;
+    color: @desktop_text;
+}
+
+headerbar,
+notebook > header {
+    background-image: linear-gradient(to bottom, rgba(212, 233, 255, 0.09), transparent);
+}
+
+popover > contents {
+    background-color: @desktop_popup;
+    background-image: linear-gradient(to bottom, rgba(212, 233, 255, 0.11), transparent 70%);
+    color: @desktop_text;
+    border: 1px solid @desktop_rim;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(10, 18, 28, 0.35);
+}
+
+popover > arrow {
+    background-color: @desktop_popup;
+    border-color: @desktop_rim;
+}
+
+popover.menu > contents,
+dropdown > popover > contents {
+    padding: 6px;
+}
+
+popover.menu modelbutton,
+popover.menu button.model,
+dropdown > popover row {
+    border-radius: 8px;
+}
+
+popover.menu modelbutton:hover:not(:disabled),
+popover.menu modelbutton:focus-visible:not(:disabled),
+popover.menu button.model:hover:not(:disabled),
+popover.menu button.model:focus-visible:not(:disabled),
+dropdown > popover row:hover:not(:disabled),
+dropdown > popover row:selected {
+    background-image: none;
+    background-color: rgba(165, 212, 255, 0.24);
+    color: @desktop_text;
+}
+
+notebook > stack,
+listview,
+columnview {
+    background-color: @desktop_view;
+    color: @desktop_text;
+}
+
+dropdown > popover listview {
+    background-color: transparent;
+}
+
+notebook > header tab:selected,
+row:selected {
+    background-color: @desktop_selected;
+    color: @desktop_text;
+}
+
+notebook > header tab,
+button,
+entry {
+    border-radius: 10px;
+}
+
+entry:focus {
+    border-color: @desktop_accent;
+}
+
+scale:not(:disabled) highlight,
+progressbar:not(:disabled) progress,
+levelbar:not(:disabled) block.filled,
+switch:checked:not(:disabled) {
+    background-image: none;
+    background-color: @desktop_accent;
+    border-color: @desktop_accent;
+}

@@ -1,0 +1,62 @@
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  @media (forced-colors: none) {
+    :root {
+      --desktop-frame: #243444;
+      --desktop-toolbar: #34485c;
+      --desktop-input: #253646;
+      --desktop-text: #eaf4ff;
+      --desktop-accent: #a5d4ff;
+      --desktop-rim: #d4e9ff50;
+      --desktop-hover: #a5d4ff29;
+      --desktop-selected: #526f8a;
+
+      --lwt-accent-color: var(--desktop-frame) !important;
+      --toolbox-background-color: var(--desktop-frame) !important;
+      --toolbox-background-color-inactive: var(--desktop-frame) !important;
+      --toolbox-text-color: var(--desktop-text) !important;
+      --toolbox-text-color-inactive: var(--desktop-text) !important;
+      --toolbar-background-color: var(--desktop-toolbar) !important;
+      --toolbar-text-color: var(--desktop-text) !important;
+      --toolbar-field-background-color: var(--desktop-input) !important;
+      --toolbar-field-background-color-focus: var(--desktop-input) !important;
+      --toolbar-field-text-color: var(--desktop-text) !important;
+      --toolbar-field-text-color-focus: var(--desktop-text) !important;
+      --toolbar-field-border-color: var(--desktop-rim) !important;
+      --toolbar-field-border-color-focus: var(--desktop-accent) !important;
+      --toolbarbutton-background-color-hover: var(--desktop-hover) !important;
+      --toolbarbutton-background-color-active: var(--desktop-selected) !important;
+      --toolbarbutton-border-radius: 10px !important;
+      --tab-background-color-hover: var(--desktop-hover) !important;
+      --tab-background-color-selected: var(--desktop-selected) !important;
+      --tab-text-color-selected: var(--desktop-text) !important;
+      --tab-border-radius: 12px !important;
+    }
+
+    #navigator-toolbox {
+      background-image: linear-gradient(180deg, #d4e9ff18, transparent 55%) !important;
+      border-bottom-color: var(--desktop-rim) !important;
+    }
+
+    #nav-bar {
+      background-image: linear-gradient(180deg, #d4e9ff12, transparent 75%) !important;
+    }
+
+    .tab-background:is([selected], [multiselected]) {
+      box-shadow: inset 0 0 0 1px var(--desktop-rim) !important;
+    }
+
+    #urlbar {
+      --urlbar-background-color: var(--desktop-input) !important;
+      --urlbar-background-color-focus: var(--desktop-input) !important;
+      --urlbar-border-radius: 12px !important;
+    }
+
+    panel {
+      --panel-background-color: var(--desktop-toolbar) !important;
+      --panel-text-color: var(--desktop-text) !important;
+      --panel-border-color: var(--desktop-rim) !important;
+      --panel-border-radius: 14px !important;
+      --panel-menuitem-border-radius: 8px !important;
+    }
+  }
+}

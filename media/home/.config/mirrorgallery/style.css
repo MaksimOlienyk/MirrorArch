@@ -1,0 +1,159 @@
+/* MirrorGallery. Edit these colors or the rules below. The app reloads this file. */
+@define-color mirror_background #131922;
+@define-color mirror_sidebar #181f2b;
+@define-color mirror_panel #202a39;
+@define-color mirror_tile #263344;
+@define-color mirror_pressed #34495c;
+@define-color mirror_line #344358;
+@define-color mirror_text #e9f0f8;
+@define-color mirror_muted #aabacd;
+@define-color mirror_accent #9bd4e6;
+@define-color mirror_stage #0e131b;
+
+window.mirror {
+  background-color: @mirror_background;
+  color: @mirror_text;
+  font-family: "Adwaita Sans", sans-serif;
+}
+.mirror .mirror-header {
+  background: @mirror_sidebar;
+  color: @mirror_text;
+  border-bottom: 1px solid @mirror_line;
+  box-shadow: none;
+  padding: 3px 8px;
+}
+.mirror .brand { color: @mirror_accent; font-weight: 750; }
+.mirror .sidebar {
+  background-color: @mirror_sidebar;
+  border-right: 1px solid @mirror_line;
+  min-width: 180px;
+  padding: 22px 13px 16px;
+}
+.mirror .section-label {
+  color: @mirror_muted;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0 9px 5px;
+}
+.mirror .nav,
+.mirror .icon-button,
+.mirror .open-button {
+  color: @mirror_text;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+.mirror .nav:hover, .mirror .icon-button:hover, .mirror .open-button:hover {
+  background: @mirror_panel;
+  border-color: @mirror_line;
+}
+.mirror .nav.current, .mirror .icon-button:active {
+  background: @mirror_pressed;
+  border-color: @mirror_line;
+  color: @mirror_accent;
+}
+.mirror .open-button {
+  background: @mirror_panel;
+  border-color: @mirror_line;
+}
+.mirror .icon-button:disabled {
+  color: alpha(@mirror_muted, .42);
+  background: transparent;
+}
+.mirror .gallery { padding: 25px 24px 13px; }
+.mirror .hero { font-size: 33px; font-weight: 800; }
+.mirror .muted, .mirror .page { color: @mirror_muted; font-size: 12px; }
+.mirror .media-search {
+  background: @mirror_panel;
+  color: @mirror_text;
+  border: 1px solid @mirror_line;
+  border-radius: 11px;
+  box-shadow: none;
+  min-width: 245px;
+  padding: 4px 8px;
+}
+.mirror .media-card {
+  color: @mirror_text;
+  background: @mirror_panel;
+  border: 1px solid @mirror_line;
+  box-shadow: none;
+  border-radius: 12px;
+  padding: 0;
+}
+.mirror .media-card:hover, .mirror .media-card:focus-visible {
+  border-color: @mirror_accent;
+  background: @mirror_pressed;
+}
+.mirror .tile {
+  min-width: 220px;
+  background-color: @mirror_tile;
+  color: @mirror_accent;
+  border-radius: 11px 11px 0 0;
+}
+.mirror .tile.motion { background-color: #29324b; }
+.mirror .tile.sound { background-color: #21393c; color: #a3d6ce; }
+.mirror .play-chip {
+  margin: 7px;
+  padding: 5px;
+  border-radius: 6px;
+  background: alpha(@mirror_stage, .88);
+  color: @mirror_text;
+}
+.mirror .card-info { padding: 8px 9px 10px; }
+.mirror .card-title { font-weight: 650; }
+.mirror .card-menu { margin: 7px; }
+.mirror .card-menu button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px;
+  background: alpha(@mirror_stage, .90);
+  color: @mirror_text;
+  border: 1px solid alpha(@mirror_text, .24);
+  border-radius: 8px;
+  box-shadow: none;
+}
+.mirror .card-menu button:hover, .mirror .card-menu button:checked {
+  background: @mirror_pressed;
+  border-color: @mirror_accent;
+}
+.mirror .card-actions { padding: 4px; }
+.mirror .file-status { color: @mirror_accent; font-size: 13px; }
+.mirror .empty-state { color: @mirror_muted; font-size: 16px; }
+
+.mirror .viewer { padding: 14px; }
+.mirror .filename { font-size: 17px; font-weight: 750; }
+.mirror .preview {
+  background: @mirror_stage;
+  border: 1px solid @mirror_line;
+  border-radius: 12px;
+}
+.mirror .preview-glyph, .mirror .preview-message { color: @mirror_accent; }
+.mirror .preview-message { padding: 6px 12px; }
+.mirror .controls {
+  background: @mirror_panel;
+  border: 1px solid @mirror_line;
+  border-radius: 12px;
+  padding: 7px 10px;
+}
+.mirror .play-button {
+  background: @mirror_accent;
+  color: @mirror_stage;
+}
+.mirror .play-button:hover { background: @mirror_text; }
+.mirror .clock { color: @mirror_muted; font-variant-numeric: tabular-nums; }
+.mirror .volume { min-width: 82px; }
+.mirror scale highlight { background: @mirror_accent; }
+
+.mirror .crop-editor { padding: 16px; }
+.mirror .crop-stage { min-height: 240px; }
+.mirror .crop-guide { color: @mirror_accent; }
+.mirror .crop-save {
+  background: @mirror_accent;
+  color: @mirror_stage;
+  border-radius: 9px;
+  padding: 7px 12px;
+}
+.mirror .crop-save:hover { background: @mirror_text; }

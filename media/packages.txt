@@ -1,0 +1,6 @@
+base linux linux-firmware amd-ucode intel-ucode grub efibootmgr networkmanager sudo dosfstools e2fsprogs hyprland waybar wofi hyprlock awww firefox git thunar kitty xorg-xwayland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk pipewire pipewire-pulse wireplumber cliphist wl-clipboard mako libnotify gtk-layer-shell python-gobject brightnessctl bluez bluez-utils blueman pavucontrol playerctl nm-connection-editor ttf-jetbrains-mono ttf-fira-sans otf-font-awesome papirus-icon-theme ttf-jetbrains-mono-nerd hyprshot gvfs polkit-gnome xdg-user-dirs mesa
+obs-studio hyprshutdown ffmpeg x264
+fish starship fastfetch
+sddm qt6-declarative qt6-svg
+zram-generator
+gtk4 mpv desktop-file-utils

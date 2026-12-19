@@ -1,0 +1,52 @@
+* {font-family: "Fira Sans","Adwaita Sans",sans-serif; font-size:16px; color:#edf6ff; }
+window {background:#101823}
+#shade {background:linear-gradient(115deg,rgba(6,16,31,.40),rgba(19,35,56,.68));}
+#outer {background:rgba(17,27,43,.98); border:1px solid rgba(193,225,255,.32);border-radius:24px;box-shadow:0 16px 48px rgba(5,10,20,.39);}
+#rail {background:linear-gradient(155deg,#304864,#192c44);border-radius:24px 0 0 24px;padding:28px 21px;}
+#body {padding:30px 37px 24px;}
+#logo {font-size:23px;font-weight:700;letter-spacing:-.8px;}
+#title {font-size:32px;font-weight:700;letter-spacing:-.9px;}
+#kicker {font-size:12px;letter-spacing:2px;font-weight:700;color:#8ddde5;}
+#sub,#muted {color:#b2c6db;font-size:15px;}
+#small {color:#a6bfd6;font-size:13px;}
+#step,#active {border-radius:12px;padding:12px 11px;font-size:15px;color:#b9cfe1;}
+#active {color:white;background:rgba(157,222,246,.15);font-weight:bold;}
+#rule {background:rgba(188,223,255,.13);min-height:1px;}
+button,entry,spinbutton {background-image:none;box-shadow:none;text-shadow:none;border-radius:11px; border:1px solid #425971;background-color:#22344b;min-height:24px;padding:9px 14px;}
+button:hover {background:#304a64;border-color:#87cada;}
+button:focus,entry:focus {border-color:#96e7ef;box-shadow:0 0 0 1px #96e7ef;}
+button:disabled,button:disabled label {color:#8697ad;background-color:#253144;}
+button#go,button#go label {background:#a3e6ec;color:#102538;border-color:#a3e6ec;font-weight:700;}
+button#go:hover,button#go:hover label {background:#c4faff;}
+button#danger,button#danger label {color:#271e21;background:#ffbda1;border-color:#ffbda1;font-weight:700;}
+button#choice,button#chosen {padding:17px 20px;background:#1d2d41;border-radius:15px;}
+button#chosen {background:#213e53;border:1px solid #94e6ed;}
+button#choice:hover {background:#264256;}
+#choiceTitle {font-weight:700;font-size:19px;}
+#accent {color:#a2eff4;font-weight:700;}
+#warning {color:#ffbd9e;font-size:14px;}
+#card {background:#1c2d42;border-radius:12px;padding:13px 17px;}
+#code {font-family:"JetBrains Mono",monospace;font-size:14px;color:#b1eff2;}
+entry {background:#101d2d;caret-color:white;}
+entry selection {background:#436781;}
+spinbutton button {border:0;padding:2px 9px;}
+combobox button {padding:5px 12px;}
+menu,menuitem,treeview,treeview:selected,popover {background:#24384d;color:#eef7ff;}
+menuitem:hover {background:#40607d;}
+progressbar trough {min-height:10px;border-radius:6px;background:#32445a;}
+progressbar progress {min-height:10px;border-radius:6px;background:#91e0ef;}
+#bar {background:#31445a;border-radius:6px;}
+#root {background:#70b3fa;border-radius:6px 0 0 6px;}
+#home {background:#60d0bb;border-radius:0 6px 6px 0;}
+#scroll {background:transparent;}
+#dismiss {background:rgba(12,25,44,.45);border:1px solid #829eb6;border-radius:15px;}
+#cross {font-size:22px;padding:0 8px;font-weight:bold;}
+#dismiss:hover {background:#8f404b;}
+#controls {font-size:13px;color:#bcd9ea;}
+button.picked,button#go.picked,button#danger.picked,button#chosen.picked,button#choice.picked,
+entry.picked,spinbutton.picked,combobox.picked button {
+    border-color:#b8fbff;box-shadow:0 0 0 2px #5fd4ef;
+}
+entry.editing,spinbutton.editing,combobox.editing button {
+    border-color:#fff4d2;box-shadow:0 0 0 2px #ffc76e;
+}

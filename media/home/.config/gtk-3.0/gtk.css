@@ -1,0 +1,196 @@
+/* Liquid Glass — Thunar */
+
+/* Основной фон */
+.thunar,
+window,
+.background {
+    background-color: #1a1b26;
+    color: #c0caf5;
+}
+
+/* Панели */
+toolbar {
+    background-color: rgba(190, 190, 190, 0.08);
+    border: none;
+    box-shadow: none;
+}
+
+/* Кнопки */
+button {
+    border: none;
+    border-radius: 10px;
+    background-image: none;
+    background-color: transparent;
+    color: #c0caf5;
+    box-shadow: none;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* Поле пути и поиска */
+entry {
+    background-color: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+/* Список файлов */
+.view {
+    background-color: #1a1b26;
+    color: #c0caf5;
+}
+
+/* Выделенный файл */
+.view:selected,
+.view:selected:focus {
+    background-color: rgba(122, 162, 247, 0.28);
+    color: #ffffff;
+}
+
+/* Боковая панель */
+.sidebar,
+.sidebar .view {
+    background-color: rgba(255, 255, 255, 0.035);
+    color: #a9b1d6;
+}
+
+/* Разделители */
+paned > separator {
+    background-color: rgba(255, 255, 255, 0.10);
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* Полоса прокрутки */
+scrollbar slider {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+}
+/* Liquid Glass — GTK File Chooser */
+
+/* Основное окно диалога */
+filechooser,
+filechooser dialog {
+    background-color: #1a1b26;
+    color: #c0caf5;
+}
+
+/* Верхняя панель */
+filechooser toolbar {
+    background-color: rgba(190, 190, 190, 0.08);
+    border: none;
+    box-shadow: none;
+}
+
+/* Навигация слева */
+filechooser .sidebar {
+    background-color: rgba(255, 255, 255, 0.035);
+    color: #a9b1d6;
+}
+
+/* Список файлов */
+filechooser .view {
+    background-color: #1a1b26;
+    color: #c0caf5;
+}
+
+/* Выделение */
+filechooser .view:selected {
+    background-color: rgba(122, 162, 247, 0.30);
+    color: #ffffff;
+}
+
+/* Поле имени файла */
+filechooser entry {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    color: white;
+}
+
+/* Кнопки */
+filechooser button {
+    border-radius: 10px;
+    border: none;
+    box-shadow: none;
+}
+
+filechooser button:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* System dialogs, menus and controls */
+@define-color desktop_panel #34485c;
+@define-color desktop_text #eaf4ff;
+@define-color desktop_accent #a5d4ff;
+@define-color desktop_rim rgba(212, 233, 255, 0.30);
+@define-color desktop_popup rgba(43, 61, 79, 0.86);
+
+window.dialog {
+    background-color: @desktop_panel;
+    color: @desktop_text;
+}
+
+/* Keep the client-side title bar opaque, including in file choosers. */
+headerbar,
+.titlebar {
+    background-color: @desktop_panel;
+    background-image: none;
+    color: @desktop_text;
+    border: none;
+    box-shadow: none;
+}
+
+window.background.popup {
+    background-color: transparent;
+    background-image: none;
+}
+
+menu,
+popover.background {
+    background-color: @desktop_popup;
+    background-image: linear-gradient(to bottom, rgba(212, 233, 255, 0.11), transparent 70%);
+    color: @desktop_text;
+    border: 1px solid @desktop_rim;
+    border-radius: 16px;
+    padding: 6px;
+    box-shadow: 0 6px 18px rgba(10, 18, 28, 0.35);
+}
+
+menu menuitem,
+popover.menu modelbutton {
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
+menu menuitem:hover:not(:disabled),
+popover.menu modelbutton:hover:not(:disabled),
+popover.menu modelbutton:focus:not(:disabled) {
+    background-image: none;
+    background-color: rgba(165, 212, 255, 0.24);
+    color: @desktop_text;
+}
+
+scale:not(:disabled) highlight,
+progressbar:not(:disabled) progress,
+switch:checked:not(:disabled) {
+    background-image: none;
+    background-color: @desktop_accent;
+    border-color: @desktop_accent;
+}
+
+entry:focus {
+    border-color: @desktop_accent;
+}
+
+/* Wofi draws its rounded surface on #outer-box. */
+window#window.background,
+window#window.background decoration {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}

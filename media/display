@@ -1,0 +1,24 @@
+#!/bin/bash
+set -eu
+cd /run/archiso/bootmnt/mirror
+mkdir -p /run/mirror-layer
+mount -t squashfs -o loop,ro desktop.sfs /run/mirror-layer
+mount -t overlay overlay -o lowerdir=/run/mirror-layer/usr:/usr /usr
+mkdir -p /etc/fonts /etc/X11 /var/lib/xkb
+mount --bind /run/mirror-layer/etc/fonts /etc/fonts
+mount --bind /run/mirror-layer/etc/X11 /etc/X11
+export DISPLAY=:0 XAUTHORITY=/run/mirror-xauth GDK_BACKEND=x11 GSETTINGS_BACKEND=memory
+export XCURSOR_THEME=Adwaita XCURSOR_SIZE=32 XCURSOR_PATH="$PWD/home/.local/share/icons:/usr/share/icons"
+umask 077
+touch "$XAUTHORITY"
+xauth add :0 . "$(openssl rand -hex 16)"
+/usr/lib/Xorg :0 vt1 -keeptty -nolisten tcp -auth "$XAUTHORITY" -noreset -logfile /run/mirror-xorg.log >/run/mirror-xorg.out 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true; wait "$pid" || true' EXIT
+for i in {1..100}; do
+    kill -0 "$pid"
+    if xprop -root >/dev/null 2>&1; then break; fi
+    sleep 0.1
+done
+umask 022
+python3 -B wizard.py

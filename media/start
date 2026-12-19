@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+base=/run/archiso/bootmnt/mirror
+mountpoint -q /run/archiso/bootmnt || exit 1
+if [[ ${1:-} != text ]] && unshare --mount --propagation private bash "$base/display" 2>/run/mirror-display.log; then
+    exit 0
+fi
+exec python3 -B "$base/install.py"
